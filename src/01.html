@@ -1,0 +1,25 @@
+<body>
+  <div id="root"></div>
+  <script type="text/javascript">
+    const childElement1 = document.createElement("div");
+    childElement1.className = "child-1";
+    childElement1.textContent = "Hello from child 1";
+
+    const childElement2 = document.createElement("div");
+    childElement2.className = "child-2";
+    childElement2.textContent = "Hello from child 2";
+
+    const childElement3 = document.createElement("div");
+    childElement3.className = "child-3";
+    childElement3.textContent = "Hello from child 3";
+
+    const containerElement = document.createElement("div");
+    containerElement.className = "container";
+    containerElement.appendChild(childElement1);
+    containerElement.appendChild(childElement2);
+    containerElement.appendChild(childElement3);
+
+    const rootElement = document.getElementById("root");
+    rootElement.appendChild(containerElement);
+  </script>
+</body>
