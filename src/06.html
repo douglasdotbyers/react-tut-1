@@ -1,0 +1,30 @@
+<body>
+  <div id="root"></div>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.25.7/babel.js"></script>
+  <script type="text/babel">
+    const Message = (props) => (
+      <div key={props.keyName} className={props.className}>
+        {props.children}
+      </div>
+    );
+
+    const containerElement = (
+      <>
+        <Message keyName="child-1" className="child-1">
+          Hello from child 1
+        </Message>
+        <Message keyName="child-2" className="child-2">
+          Hello from child 2
+        </Message>
+        <Message keyName="child-3" className="child-3">
+          Hello from child 3
+        </Message>
+      </>
+    );
+
+    const rootElement = ReactDOM.createRoot(document.getElementById("root"));
+    rootElement.render(containerElement);
+  </script>
+</body>
