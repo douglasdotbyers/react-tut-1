@@ -1,0 +1,53 @@
+<body>
+  <div id="root"></div>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.25.7/babel.js"></script>
+  <style>
+    .box {
+      border: 1px solid #333;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+    }
+    .box--large {
+      width: 270px;
+      height: 270px;
+    }
+    .box--medium {
+      width: 180px;
+      height: 180px;
+    }
+    .box--small {
+      width: 90px;
+      height: 90px;
+    }
+  </style>
+  <script type="text/babel">
+    const Box = ({ className, size, style, ...rest }) => (
+      <div
+        className={`box ${className ? className : ""} ${size ? `box--${size}` : ""}`}
+        style={{ fontStyle: "italic", ...style }}
+        {...rest}
+      />
+    );
+
+    const containerElement = (
+      <>
+        <Box size="small" style={{ backgroundColor: "pink" }}>
+          small pink box
+        </Box>
+        <Box size="medium" style={{ backgroundColor: "orange" }}>
+          medium orange box
+        </Box>
+        <Box size="large" style={{ backgroundColor: "blue" }}>
+          large blue box
+        </Box>
+      </>
+    );
+
+    const rootElement = ReactDOM.createRoot(document.getElementById("root"));
+    rootElement.render(containerElement);
+  </script>
+</body>

@@ -1,0 +1,48 @@
+<body>
+  <div id="root"></div>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.25.7/babel.js"></script>
+  <script type="text/babel">
+    const rootElement = ReactDOM.createRoot(document.getElementById("root"));
+
+    const state = { eventCount: 0, firstName: "", lastName: "" };
+
+    const setState = (newState) => {
+      Object.assign(state, newState);
+      renderApp();
+    };
+
+    const handleClick = () => {
+      setState({ eventCount: state.eventCount + 1 });
+    };
+
+    const handleChangeFirstName = (event) => {
+      setState({ firstName: event.target.value });
+    };
+
+    const handleChangeLastName = (event) => {
+      setState({ lastName: event.target.value });
+    };
+
+    const App = () => (
+      <div>
+        <p>There have been {state.eventCount} events</p>
+        <p>
+          <button onClick={handleClick}>Click</button>
+        </p>
+        <p>You typed: {`${state.firstName} ${state.lastName}`}</p>
+        <p>
+          First Name: <input onChange={handleChangeFirstName} />
+        </p>
+        <p>
+          Last Name: <input onChange={handleChangeLastName} />
+        </p>
+      </div>
+    );
+
+    const renderApp = () => rootElement.render(<App />);
+
+    renderApp();
+  </script>
+</body>
