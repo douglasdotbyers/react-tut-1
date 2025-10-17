@@ -1,0 +1,48 @@
+<body>
+  <div id="root"></div>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.25.7/babel.js"></script>
+  <script type="text/babel">
+    const Greeting = () => {
+      const [firstName, setFirstName] = React.useState(
+        () => window.localStorage.getItem("firstName") || "",
+      );
+      React.useEffect(() =>
+        window.localStorage.setItem("firstName", firstName),
+      );
+      const handleChangeFirstName = (event) => setFirstName(event.target.value);
+
+      const [lastName, setLastName] = React.useState(
+        () => window.localStorage.getItem("lastName") || "",
+      );
+      React.useEffect(() => window.localStorage.setItem("lastName", lastName));
+      const handleChangeLastName = (event) => setLastName(event.target.value);
+
+      return (
+        <div>
+          <form>
+            <label htmlFor="firstName">First Name:</label>
+            <input
+              id="firstName"
+              onChange={handleChangeFirstName}
+              value={firstName}
+            />
+            <label htmlFor="lastName">Last Name:</label>
+            <input
+              id="lastName"
+              onChange={handleChangeLastName}
+              value={lastName}
+            />
+          </form>
+          {firstName || lastName
+            ? `Hello ${firstName} ${lastName}`
+            : "Please type your name"}
+        </div>
+      );
+    };
+
+    const rootElement = ReactDOM.createRoot(document.getElementById("root"));
+    rootElement.render(<Greeting />);
+  </script>
+</body>
