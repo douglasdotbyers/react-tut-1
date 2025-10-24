@@ -1,0 +1,86 @@
+<body>
+  <div id="root"></div>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.25.7/babel.js"></script>
+  <script src="https://unpkg.com/vanilla-tilt@1.7.1/dist/vanilla-tilt.js"></script>
+  <style>
+    .box-1 {
+      border: 1px solid #333;
+      background-color: pink;
+      width: 90px;
+      height: 90px;
+    }
+    .box-2 {
+      border: 1px solid #333;
+      background-color: orange;
+      width: 180px;
+      height: 180px;
+    }
+    .box-3 {
+      border: 1px solid #333;
+      background-color: blue;
+      width: 270px;
+      height: 270px;
+    }
+  </style>
+  <script type="text/babel">
+    const Tilt = ({ className }) => {
+      const ref = React.useRef();
+
+      React.useEffect(() => {
+        const vanillaTiltRef = ref.current;
+
+        const vanillaTiltSettings = {
+          glare: true,
+          max: 25,
+          speed: 400,
+        };
+
+        VanillaTilt.init(vanillaTiltRef, vanillaTiltSettings); // eslint-disable-line no-undef
+
+        return () => vanillaTiltRef.vanillaTilt.destroy();
+      }, []);
+
+      return <div ref={ref} className={className ? className : ""} />;
+    };
+
+    const App = () => {
+      const [showTilt1, setShowTilt1] = React.useState(true);
+      const [showTilt2, setShowTilt2] = React.useState(true);
+      const [showTilt3, setShowTilt3] = React.useState(true);
+
+      return (
+        <>
+          <div>
+            <input
+              type="checkbox"
+              checked={showTilt1}
+              onChange={(e) => setShowTilt1(e.target.checked)}
+            />
+            {showTilt1 ? <Tilt className="box-1" /> : null}
+          </div>
+          <div>
+            <input
+              type="checkbox"
+              checked={showTilt2}
+              onChange={(e) => setShowTilt2(e.target.checked)}
+            />
+            {showTilt2 ? <Tilt className="box-2" /> : null}
+          </div>
+          <div>
+            <input
+              type="checkbox"
+              checked={showTilt3}
+              onChange={(e) => setShowTilt3(e.target.checked)}
+            />
+            {showTilt3 ? <Tilt className="box-3" /> : null}
+          </div>
+        </>
+      );
+    };
+
+    const rootElement = ReactDOM.createRoot(document.getElementById("root"));
+    rootElement.render(<App />);
+  </script>
+</body>
