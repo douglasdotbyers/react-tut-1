@@ -1,0 +1,33 @@
+<body>
+  <div id="root"></div>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.25.7/babel.js"></script>
+  <script type="text/babel">
+    const NameForm = () => {
+      const handleSubmit = (event) => {
+        event.preventDefault();
+        const firstName = event.target.elements.firstName.value;
+        const lastName = event.target.elements.lastName.value;
+        alert(`Hello ${firstName} ${lastName}!`);
+      };
+
+      return (
+        <form onSubmit={handleSubmit}>
+          <div>
+            <label htmlFor="firstName">First Name:</label>
+            <input id="firstName" type="text" />
+          </div>
+          <div>
+            <label htmlFor="lastName">Last Name:</label>
+            <input id="lastName" type="text" />
+          </div>
+          <button type="submit">Submit</button>
+        </form>
+      );
+    };
+
+    const rootElement = ReactDOM.createRoot(document.getElementById("root"));
+    rootElement.render(<NameForm />);
+  </script>
+</body>

@@ -1,0 +1,52 @@
+<body>
+  <div id="root"></div>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.25.7/babel.js"></script>
+  <script type="text/babel">
+    const NameForm = () => {
+      const [firstName, setFirstName] = React.useState("");
+      const [lastName, setLastName] = React.useState("");
+
+      const handleSubmit = (event) => {
+        event.preventDefault();
+        alert(`Hello ${firstName} ${lastName}!`);
+      };
+
+      const handleFirstNameChange = (event) => {
+        setFirstName(event.target.value.toLowerCase());
+      };
+
+      const handleLastNameChange = (event) => {
+        setLastName(event.target.value.toLowerCase());
+      };
+
+      return (
+        <form onSubmit={handleSubmit}>
+          <div>
+            <label htmlFor="firstName">First Name:</label>
+            <input
+              id="firstName"
+              type="text"
+              onChange={handleFirstNameChange}
+              value={firstName}
+            />
+          </div>
+          <div>
+            <label htmlFor="lastName">Last Name:</label>
+            <input
+              id="lastName"
+              type="text"
+              onChange={handleLastNameChange}
+              value={lastName}
+            />
+          </div>
+          <button type="submit">Submit</button>
+        </form>
+      );
+    };
+
+    const rootElement = ReactDOM.createRoot(document.getElementById("root"));
+    rootElement.render(<NameForm />);
+  </script>
+</body>

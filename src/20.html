@@ -1,0 +1,62 @@
+<body>
+  <div id="root"></div>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.25.7/babel.js"></script>
+  <script type="text/babel">
+    const NameForm = () => {
+      const [firstName, setFirstName] = React.useState("");
+      const [lastName, setLastName] = React.useState("");
+
+      const firstNameError =
+        firstName !== firstName.toLowerCase()
+          ? "First Name must be in lower case"
+          : null;
+      const lastNameError =
+        lastName !== lastName.toLowerCase()
+          ? "Last Name must be in lower case"
+          : null;
+
+      const handleSubmit = (event) => {
+        event.preventDefault();
+        alert(`Hello ${firstName} ${lastName}!`);
+      };
+
+      const handleFirstNameChange = (event) => {
+        setFirstName(event.target.value);
+      };
+
+      const handleLastNameChange = (event) => {
+        setLastName(event.target.value);
+      };
+
+      return (
+        <form onSubmit={handleSubmit}>
+          <div>
+            <label htmlFor="firstName">First Name:</label>
+            <input
+              id="firstName"
+              type="text"
+              onChange={handleFirstNameChange}
+            />
+            <span style={{ color: "red" }}>{firstNameError}</span>
+          </div>
+          <div>
+            <label htmlFor="lastName">Last Name:</label>
+            <input id="lastName" type="text" onChange={handleLastNameChange} />
+            <span style={{ color: "red" }}>{lastNameError}</span>
+          </div>
+          <button
+            type="submit"
+            disabled={Boolean(firstNameError) || Boolean(lastNameError)}
+          >
+            Submit
+          </button>
+        </form>
+      );
+    };
+
+    const rootElement = ReactDOM.createRoot(document.getElementById("root"));
+    rootElement.render(<NameForm />);
+  </script>
+</body>
