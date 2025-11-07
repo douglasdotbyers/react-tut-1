@@ -1,0 +1,48 @@
+<body>
+  <div id="root"></div>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.25.7/babel.js"></script>
+  <script type="text/babel">
+    const Name = ({ name, onNameChange }) => {
+      return (
+        <div>
+          <label>Name:</label>
+          <input value={name} onChange={onNameChange} />
+        </div>
+      );
+    };
+
+    const Age = ({ age, onAgeChange }) => {
+      return (
+        <div>
+          <label>Age:</label>
+          <input value={age} onChange={onAgeChange} />
+        </div>
+      );
+    };
+
+    const Display = ({ name, age }) => {
+      return <div>{`Hey ${name || "🤔"}, you are ${age || "🤔"}!`}</div>;
+    };
+
+    const App = () => {
+      const [name, setName] = React.useState("");
+      const [age, setAge] = React.useState("");
+
+      return (
+        <form>
+          <Name
+            name={name}
+            onNameChange={(event) => setName(event.target.value)}
+          />
+          <Age age={age} onAgeChange={(event) => setAge(event.target.value)} />
+          <Display name={name} age={age} />
+        </form>
+      );
+    };
+
+    const rootElement = ReactDOM.createRoot(document.getElementById("root"));
+    rootElement.render(<App />);
+  </script>
+</body>

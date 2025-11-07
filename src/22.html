@@ -1,0 +1,55 @@
+<body>
+  <div id="root"></div>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.25.7/babel.js"></script>
+  <script src="https://unpkg.com/react-error-boundary@3.1.4/dist/react-error-boundary.umd.js"></script>
+  <script type="text/babel">
+    const ErrorBoundary = ReactErrorBoundary.ErrorBoundary; // eslint-disable-line no-undef
+
+    const Fallback = ({ error }) => {
+      return (
+        <div>
+          <p>Nooo!!!</p>
+          <pre>{error.message}</pre>
+        </div>
+      );
+    };
+
+    const Bomb = () => {
+      throw new Error("💥 KABOOM 💥");
+    };
+
+    const App = () => {
+      const [explode1, setExplode1] = React.useState(false);
+      const [explode2, setExplode2] = React.useState(false);
+      const [explode3, setExplode3] = React.useState(false);
+
+      return (
+        <div>
+          <div>
+            <button onClick={() => setExplode1(true)}>💣</button>
+          </div>
+          <ErrorBoundary FallbackComponent={Fallback}>
+            <div>{explode1 ? <Bomb /> : "Everything is ok..."}</div>
+          </ErrorBoundary>
+          <div>
+            <button onClick={() => setExplode2(true)}>💣</button>
+          </div>
+          <ErrorBoundary FallbackComponent={Fallback}>
+            <div>{explode2 ? <Bomb /> : "Everything is ok..."}</div>
+          </ErrorBoundary>
+          <div>
+            <button onClick={() => setExplode3(true)}>💣</button>
+          </div>
+          <ErrorBoundary FallbackComponent={Fallback}>
+            <div>{explode3 ? <Bomb /> : "Everything is ok..."}</div>
+          </ErrorBoundary>
+        </div>
+      );
+    };
+
+    const rootElement = ReactDOM.createRoot(document.getElementById("root"));
+    rootElement.render(<App />);
+  </script>
+</body>

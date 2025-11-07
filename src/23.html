@@ -1,0 +1,119 @@
+<body>
+  <div id="root"></div>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.25.7/babel.js"></script>
+  <script type="text/babel">
+    const allItems = [
+      { id: "a", value: "apple" },
+      { id: "g", value: "grape" },
+      { id: "o", value: "orange" },
+      { id: "p", value: "pear" },
+    ];
+
+    const cycle = (items) => {
+      const newItems = [...items];
+      newItems.push(newItems.shift());
+      return newItems;
+    };
+
+    const ItemsDemo = () => {
+      const [sourceItems, setSourceItems] = React.useState([...allItems]);
+      const [destItems, setDestItems] = React.useState([]);
+
+      const moveSourceToDest = () => {
+        const item = sourceItems[0];
+        setSourceItems(sourceItems.slice(1));
+        setDestItems([item, ...destItems]);
+      };
+
+      const moveDestToSource = () => {
+        const item = destItems[0];
+        setDestItems(destItems.slice(1));
+        setSourceItems([item, ...sourceItems]);
+      };
+
+      return (
+        <div>
+          <ul style={{ listStyle: "none", paddingLeft: 0 }}>
+            {sourceItems.map((item) => (
+              <li key={item.id}>
+                <label htmlFor={`${item.value}-input`}>{item.value}</label>
+                <input id={`${item.value}-input`} value={item.value} readOnly />
+              </li>
+            ))}
+          </ul>
+          <button disabled={sourceItems.length <= 0} onClick={moveSourceToDest}>
+            Move Source To Dest
+          </button>
+          <button disabled={destItems.length <= 0} onClick={moveDestToSource}>
+            Move Dest To Source
+          </button>
+          <ul style={{ listStyle: "none", paddingLeft: 0 }}>
+            {destItems.map((item) => (
+              <li key={item.id}>
+                <label htmlFor={`${item.value}-input`}>{item.value}</label>
+                <input id={`${item.value}-input`} value={item.value} readOnly />
+              </li>
+            ))}
+          </ul>
+        </div>
+      );
+    };
+
+    const FocusDemo = () => {
+      const [items, setItems] = React.useState([...allItems]);
+
+      React.useEffect(() => {
+        const interval = setInterval(
+          () => setItems((previousItems) => cycle(previousItems)),
+          1000,
+        );
+        return () => clearInterval(interval);
+      }, []);
+
+      return (
+        <div>
+          <div>
+            <h1>Without key</h1>
+            {items.map((item) => (
+              <input value={item.value} readOnly /> // eslint-disable-line react/jsx-key
+            ))}
+          </div>
+          <div>
+            <h1>With key as index</h1>
+            {items.map((item, index) => (
+              <input
+                key={index}
+                value={`${item.value} (index = ${index})`}
+                readOnly
+              />
+            ))}
+          </div>
+          <div>
+            <h1>With key as id</h1>
+            {items.map((item) => (
+              <input
+                key={item.id}
+                value={`${item.value} (id = ${item.id})`}
+                readOnly
+              />
+            ))}
+          </div>
+        </div>
+      );
+    };
+
+    const App = () => {
+      return (
+        <>
+          <ItemsDemo />
+          <FocusDemo />
+        </>
+      );
+    };
+
+    const rootElement = ReactDOM.createRoot(document.getElementById("root"));
+    rootElement.render(<App />);
+  </script>
+</body>
