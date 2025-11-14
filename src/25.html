@@ -1,0 +1,84 @@
+<body>
+  <div id="root"></div>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.25.7/babel.js"></script>
+  <script type="text/babel">
+    const PokemonInfo = ({ pokemonName }) => {
+      const [pokemon, setPokemon] = React.useState(null);
+
+      React.useEffect(() => {
+        if (!pokemonName) return;
+
+        fetchPokemon(pokemonName).then((pokemonData) =>
+          setPokemon(pokemonData),
+        );
+      }, [pokemonName]);
+
+      if (!pokemonName) return "Submit a Pokemon";
+
+      if (!pokemon) return "...";
+
+      return (
+        <p>
+          <pre>{JSON.stringify(pokemon, null, 2)}</pre>
+        </p>
+      );
+    };
+
+    const App = () => {
+      const [pokemonName, setPokemonName] = React.useState("");
+
+      const handleSubmit = (event) => {
+        event.preventDefault();
+        setPokemonName(event.target.elements.pokemonName.value);
+      };
+
+      return (
+        <div>
+          <form onSubmit={handleSubmit}>
+            <label htmlFor="pokemonName">Pokemon Name:</label>
+            <input id="pokemonName" />
+            <button type="submit">Submit</button>
+          </form>
+          <hr />
+          <PokemonInfo pokemonName={pokemonName} />
+        </div>
+      );
+    };
+
+    const fetchPokemon = (name) => {
+      const pokemonQuery = `
+        query ($name: String) {
+          pokemon(name: $name) {
+            id
+            name
+            number
+            attacks {
+              special {
+                name
+                type
+                damage
+              }
+            }
+          }
+        }
+      `;
+
+      return window
+        .fetch("https://graphql-pokemon2.vercel.app", {
+          method: "POST",
+          headers: { "content-type": "application/json;charset=UTF-8" },
+          body: JSON.stringify({
+            query: pokemonQuery,
+            variables: { name },
+          }),
+        })
+        .then((response) => response.json())
+        .then((response) => response.data.pokemon);
+    };
+
+    const rootElement = ReactDOM.createRoot(document.getElementById("root"));
+    rootElement.render(<App />);
+  </script>
+</body>
