@@ -4,7 +4,7 @@
   "main": "index.js",
   "license": "MIT",
   "engines": {
-    "node": "22.8.0",
+    "node": "24.11.1",
     "yarn": "1.22.22"
   },
   "scripts": {
